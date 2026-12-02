@@ -6,12 +6,19 @@
  */
 
 import { useEffect, useRef } from 'react';
+import DOMPurify from 'dompurify';
 import { marked } from 'marked';
 import mermaid from 'mermaid';
 import { useFileStore } from './fileStore';
 import { useGlossary } from './glossaryStore';
 
 let mermaidReady = false;
+DOMPurify.addHook('afterSanitizeAttributes', (element) => {
+  if (element.tagName === 'A' && element.getAttribute('target') === '_blank') {
+    element.setAttribute('rel', 'noopener noreferrer');
+  }
+});
+
 function ensureMermaid(): void {
   if (mermaidReady) return;
   mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'strict' });
@@ -99,7 +106,8 @@ function renderMarkdown(source: string): string {
     return `<pre><code>${escapeHtml(text)}</code></pre>`;
   };
 
-  return marked.parse(source, { renderer, async: false }) as string;
+  const html = marked.parse(source, { renderer, async: false }) as string;
+  return DOMPurify.sanitize(html, { USE_PROFILES: { html: true }, ADD_ATTR: ['target'] });
 }
 
 function capitalize(text: string): string {
@@ -132,10 +140,9 @@ export function Markdown({ source }: MarkdownProps): JSX.Element {
     ensureMermaid();
 
     blocks.forEach((block) => {
-      const src = decodeURIComponent(block.dataset.src ?? '');
       const id = `mermaid-${diagramSeq++}`;
-      mermaid
-        .render(id, src)
+      Promise.resolve()
+        .then(() => mermaid.render(id, decodeURIComponent(block.dataset.src ?? '')))
         .then(({ svg }) => {
           block.innerHTML = svg;
         })

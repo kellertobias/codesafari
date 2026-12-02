@@ -10,6 +10,20 @@ test('landing page shows the project and its tours', async ({ page }) => {
   await expect(page.locator('.brand')).toContainText('code');
   // The repository tours itself; at least one tour card must be present.
   await expect(page.getByRole('link', { name: /run|start|tour/i }).first()).toBeVisible();
+  await expect(page.locator('.mermaid-block svg').first()).toBeVisible();
+});
+
+test('Markdown permits formatting and removes embedded browsing contexts', async ({ page }) => {
+  await page.route('**/data/manifest.json', async (route) => {
+    const response = await route.fetch();
+    const manifest = await response.json();
+    manifest.project.body = '**Example formatting**\n\n<iframe title="Embedded document"></iframe>';
+    await route.fulfill({ response, json: manifest });
+  });
+
+  await page.goto('/');
+  await expect(page.locator('.md strong')).toHaveText('Example formatting');
+  await expect(page.locator('.md iframe')).toHaveCount(0);
 });
 
 test('the file tree toggles from the activity bar', async ({ page }) => {

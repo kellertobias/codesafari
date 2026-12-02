@@ -1,6 +1,7 @@
 /** Thin, typed wrapper over gray-matter for parsing frontmatter + body. */
 
 import matter from 'gray-matter';
+import yaml from 'js-yaml';
 
 export interface ParsedDocument {
   data: Record<string, unknown>;
@@ -9,7 +10,14 @@ export interface ParsedDocument {
 
 /** Parse a Markdown string into frontmatter data and trimmed body. */
 export function parseFrontmatter(source: string): ParsedDocument {
-  const parsed = matter(source);
+  const parsed = matter(source, {
+    engines: {
+      yaml: (input) => yaml.safeLoad(input) as Record<string, unknown>,
+      javascript: () => {
+        throw new FieldError('JavaScript frontmatter is disabled. Use YAML frontmatter.');
+      },
+    },
+  });
   return { data: parsed.data as Record<string, unknown>, body: parsed.content.trim() };
 }
 

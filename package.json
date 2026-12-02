@@ -64,32 +64,35 @@
   },
   "dependencies": {
     "chokidar": "^3.6.0",
-    "codehike": "^1.1.0",
     "commander": "^15.0.0",
     "gray-matter": "^4.0.3",
     "ignore": "^5.3.1",
-    "mermaid": "^11.0.0",
-    "ws": "^8.18.0"
+    "js-yaml": "^3.15.2",
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.61.1",
     "@semantic-release/changelog": "^6.0.3",
     "@semantic-release/commit-analyzer": "^13.0.1",
     "@semantic-release/git": "^10.0.1",
-    "@semantic-release/npm": "^12.0.2",
+    "@semantic-release/npm": "^13.2.0",
     "@semantic-release/release-notes-generator": "^14.1.1",
+    "@types/js-yaml": "^3.12.10",
     "@types/node": "^22.0.0",
     "@types/react": "^18.3.31",
     "@types/react-dom": "^18.3.7",
     "@types/ws": "^8.5.10",
-    "@vitejs/plugin-react": "^4.7.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "codehike": "^1.1.0",
     "conventional-changelog-conventionalcommits": "^7.0.2",
+    "dompurify": "^3.5.1",
     "marked": "^18.0.6",
+    "mermaid": "^12.4.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "semantic-release": "^24.2.9",
+    "semantic-release": "^25.0.9",
     "typescript": "^5.5.0",
-    "vite": "^5.4.0",
-    "vitest": "^2.0.0"
+    "vite": "^8.4.1",
+    "vitest": "^4.1.12"
   }
 }
