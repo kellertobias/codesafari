@@ -1,3 +1,7 @@
+## <small>1.0.2 (2026-12-02)</small>
+
+* fix(security): harden CodeSafari parsing and dependencies ([0fda738](https://git.tokenet.de/opensource/codesafari/commit/0fda738))
+
 ## <small>1.0.1 (2026-07-22)</small>
 
 * fix: publish on Node 22 with npm 11 and harden the Forgejo guard ([2d10b8f](https://git.tokenet.de/opensource/codesafari/commit/2d10b8f))
