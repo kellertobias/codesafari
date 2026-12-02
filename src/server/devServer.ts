@@ -160,13 +160,19 @@ async function serveStatic(
   pathname: string,
   res: http.ServerResponse,
 ): Promise<void> {
-  const dir = viewerDistDir();
-  let rel = decodeURIComponent(pathname).replace(/^\/+/, '');
-  if (rel === '') rel = 'index.html';
+  let rel: string;
+  try {
+    rel = decodeURIComponent(pathname).replace(/^\/+/, '');
+  } catch {
+    res.writeHead(400);
+    res.end('Invalid request path');
+    return;
+  }
 
-  const target = path.join(dir, rel);
-  // Prevent path traversal outside the viewer directory.
-  if (!target.startsWith(dir)) {
+  const dir = path.resolve(viewerDistDir());
+  const index = path.join(dir, 'index.html');
+  const target = rel === '' ? index : path.resolve(dir, rel);
+  if (!isWithinDirectory(dir, target)) {
     res.writeHead(403);
     res.end('Forbidden');
     return;
@@ -177,7 +183,14 @@ async function serveStatic(
   const noCache = { 'cache-control': 'no-store' };
 
   try {
-    const data = await fs.readFile(target);
+    const [realDir, realTarget] = await Promise.all([fs.realpath(dir), fs.realpath(target)]);
+    if (!isWithinDirectory(realDir, realTarget)) {
+      res.writeHead(403);
+      res.end('Forbidden');
+      return;
+    }
+
+    const data = await fs.readFile(realTarget);
     res.writeHead(200, {
       'content-type': MIME[path.extname(target)] ?? 'application/octet-stream',
       ...noCache,
@@ -185,13 +198,16 @@ async function serveStatic(
     res.end(data);
   } catch {
     // SPA fallback: serve index.html for unknown routes.
-    try {
-      const html = await fs.readFile(path.join(dir, 'index.html'));
-      res.writeHead(200, { 'content-type': MIME['.html'], ...noCache });
-      res.end(html);
-    } catch {
+    if (target === index) {
       res.writeHead(404);
       res.end('Not found');
+    } else {
+      await serveStatic('/', res);
     }
   }
+}
+
+export function isWithinDirectory(dir: string, target: string): boolean {
+  const relative = path.relative(dir, target);
+  return relative !== '..' && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
 }

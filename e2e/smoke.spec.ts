@@ -26,6 +26,13 @@ test('Markdown permits formatting and removes embedded browsing contexts', async
   await expect(page.locator('.md iframe')).toHaveCount(0);
 });
 
+test('unmatched viewer routes return the bundled page', async ({ request }) => {
+  const response = await request.get('/viewer/example');
+  expect(response.ok()).toBe(true);
+  expect(response.headers()['content-type']).toContain('text/html');
+  expect(await response.text()).toContain('id="root"');
+});
+
 test('the file tree toggles from the activity bar', async ({ page }) => {
   await page.goto('/');
   const treeToggle = page.getByRole('button', { name: 'Toggle file tree' });
