@@ -1,3 +1,7 @@
+## <small>1.0.3 (2026-12-02)</small>
+
+* fix(security): contain local viewer asset reads ([95f4ed8](https://git.tokenet.de/opensource/codesafari/commit/95f4ed8))
+
 ## <small>1.0.2 (2026-12-02)</small>
 
 * fix(security): harden CodeSafari parsing and dependencies ([0fda738](https://git.tokenet.de/opensource/codesafari/commit/0fda738))
