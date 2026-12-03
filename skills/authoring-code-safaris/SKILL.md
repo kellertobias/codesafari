@@ -384,7 +384,7 @@ Keep doc pages out of step bodies' critical path: a step should stand alone and
 
 ```bash
 npx @tobisk/codesafari validate    # frontmatter, dangling links, unresolved steps, diagrams
-npx @tobisk/codesafari dev         # optional: view it at http://localhost:4317
+npx @tobisk/codesafari dev         # optional: view it at http://127.0.0.1:4317
 ```
 
 `validate` must pass with zero errors. Then check by hand:

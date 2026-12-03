@@ -66,7 +66,7 @@ if (!existsSync(venvPython)) {
 run(venvPython, [
   browsershot,
   rawShot,
-  '--address', 'localhost:4317',
+  '--address', '127.0.0.1:4317',
   '--output', framedShot,
 ]);
 

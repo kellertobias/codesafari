@@ -271,7 +271,7 @@ The center code viewer sits behind an internal `CodeViewer` abstraction. **v1 us
 This repository tours itself. From the repo root:
 
 ```bash
-npm run safari   # build the core + viewer, then serve the tour at http://localhost:4317
+npm run safari   # build the core + viewer, then serve the tour at http://127.0.0.1:4317
 ```
 
 `npm run safari` runs CodeSafari on CodeSafari. The `.tour/` folder and the `@tour` comments throughout `src/` and `viewer/src/` drive a two-tour walkthrough of the codebase.

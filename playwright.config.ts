@@ -11,6 +11,7 @@ import { defineConfig, devices } from '@playwright/test';
  */
 
 const PORT = Number(process.env.CODESAFARI_E2E_PORT ?? 4319);
+const BASE_URL = `http://127.0.0.1:${PORT}`;
 
 export default defineConfig({
   testDir: './e2e',
@@ -19,7 +20,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
-    baseURL: `http://localhost:${PORT}`,
+    baseURL: BASE_URL,
     // The viewer is a dark Monokai theme; render at a comfortable desktop size.
     viewport: { width: 1440, height: 900 },
     // A crisp 2× capture makes the README screenshot look sharp on retina.
@@ -31,7 +32,7 @@ export default defineConfig({
   ],
   webServer: {
     command: `npm run build && node dist/cli.js dev . --no-open --port ${PORT}`,
-    url: `http://localhost:${PORT}/data/manifest.json`,
+    url: `${BASE_URL}/data/manifest.json`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
   },

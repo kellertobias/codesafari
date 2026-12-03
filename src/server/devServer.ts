@@ -19,6 +19,8 @@ export interface DevOptions {
   open?: boolean;
 }
 
+const LOOPBACK = '127.0.0.1';
+
 const MIME: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -71,8 +73,8 @@ export async function runDev(root: string, options: DevOptions): Promise<void> {
     }
   });
 
-  await new Promise<void>((resolve) => server.listen(options.port, resolve));
-  const url = `http://localhost:${options.port}`;
+  await new Promise<void>((resolve) => server.listen(options.port, LOOPBACK, resolve));
+  const url = `http://${LOOPBACK}:${options.port}`;
   console.log(`CodeSafari dev server running at ${url}`);
   console.log('Watching .tour/ and source files. Press Ctrl+C to stop.');
 
