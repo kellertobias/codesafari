@@ -41,17 +41,16 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 22.23.5
           registry-url: "https://registry.npmjs.org"
 
-      # Trusted publishing (OIDC) needs npm >= 11.5.1. Pin the 11.x line: it
-      # supports OIDC and runs on Node 22. (npm@latest is 12.x, which requires
-      # Node >= 22.22.2 and would fail to install on the Node 22 line here.)
-      - name: Upgrade npm (OIDC trusted publishing support)
-        run: npm install -g npm@11
+      - name: Install pinned release npm
+        run: |
+          release_npm_version=$(node -p "require('./package.json').overrides['@semantic-release/npm'].npm")
+          npm install --global --ignore-scripts --no-audit --no-fund "npm@$release_npm_version"
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Build core + viewer
         run: npm run build

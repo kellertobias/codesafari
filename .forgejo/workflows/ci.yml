@@ -110,12 +110,17 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 22.23.5
           cache: npm
 
       # Install the pinned release tooling from the committed lockfile.
+      - name: Install pinned release npm
+        run: |
+          release_npm_version=$(node -p "require('./package.json').overrides['@semantic-release/npm'].npm")
+          npm install --global --ignore-scripts --no-audit --no-fund "npm@$release_npm_version"
+
       - name: Install release tooling
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       # --no-ci: without it, semantic-release falls back to a silent dry-run when
       # env-ci does not recognize the Forgejo runner, "succeeding" while creating
