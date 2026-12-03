@@ -1,3 +1,8 @@
+## <small>1.0.4 (2026-12-03)</small>
+
+* ci: use the provisioned Node on the Forgejo runner ([e23cc2f](https://git.tokenet.de/opensource/codesafari/commit/e23cc2f))
+* fix(security): update release npm and restore Node 18 installs ([2040eb9](https://git.tokenet.de/opensource/codesafari/commit/2040eb9))
+
 ## <small>1.0.3 (2026-12-02)</small>
 
 * fix(security): contain local viewer asset reads ([95f4ed8](https://git.tokenet.de/opensource/codesafari/commit/95f4ed8))
