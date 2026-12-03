@@ -1,3 +1,7 @@
+## <small>1.0.5 (2026-12-03)</small>
+
+* fix(security): restrict the local preview to loopback ([c2f3563](https://git.tokenet.de/opensource/codesafari/commit/c2f3563))
+
 ## <small>1.0.4 (2026-12-03)</small>
 
 * ci: use the provisioned Node on the Forgejo runner ([e23cc2f](https://git.tokenet.de/opensource/codesafari/commit/e23cc2f))
