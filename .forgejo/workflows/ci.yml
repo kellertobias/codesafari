@@ -25,13 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
 
-      # Enforce the lockfile so CI matches local installs.
-      - run: npm ci
+      # The Forgejo job image supplies Node.js and the bootstrap npm.
+      - run: npm ci --ignore-scripts
 
       - name: Typecheck (core)
         run: npm run typecheck
@@ -61,7 +57,7 @@ jobs:
           cp "$PKG" "$TMP/"
           cd "$TMP"
           npm init -y >/dev/null
-          npm install "./$PKG" >/dev/null
+          npm install --ignore-scripts "./$PKG" >/dev/null
           npx codesafari --help
           npx codesafari dev --help || true
           # validate a tiny generated project
@@ -107,18 +103,15 @@ jobs:
           git config user.name "codesafari-release[bot]"
           git config user.email "codesafari-release[bot]@users.noreply.git.tokenet.de"
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22.23.5
-          cache: npm
-
-      # Install the pinned release tooling from the committed lockfile.
+      # Use the runner's provisioned Node.js and install npm into the job directory.
       - name: Install pinned release npm
         run: |
           release_npm_version=$(node -p "require('./package.json').overrides['@semantic-release/npm'].npm")
-          npm install --global --ignore-scripts --no-audit --no-fund "npm@$release_npm_version"
+          release_tools=$(mktemp -d)
+          npm install --prefix "$release_tools" --ignore-scripts --no-audit --no-fund "npm@$release_npm_version"
+          echo "$release_tools/node_modules/.bin" >> "$GITHUB_PATH"
 
+      # Install the pinned release tooling from the committed lockfile.
       - name: Install release tooling
         run: npm ci --ignore-scripts
 

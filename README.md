@@ -336,8 +336,9 @@ a `v0.1.0` tag manually first if you want to keep releasing in the `0.x` range).
 
 The version published to npm is whatever `package.json` holds at the tag — already
 bumped by Forgejo — so GitHub runs no version logic.
-Both release workflows pin Node.js and use the npm version declared in the
-`@semantic-release/npm` override in `package.json`.
+The Forgejo release uses Node.js from the runner image. Both release workflows
+use the npm version declared in the `@semantic-release/npm` override in
+`package.json`.
 
 ### Why the release commit has no `[skip ci]`
 
